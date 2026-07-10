@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demonstração RCS | Blip</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(90deg, #2A5298 0%, #1E3C72 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-6">
+        <div class="max-w-6xl mx-auto px-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-blue-600">Blip RCS Demo</h1>
+            <span class="bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">Ambiente de Teste</span>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 md:grid-cols-2 gap-10">
+        
+        <!-- Lado Esquerdo: Pitch de Vendas -->
+        <div>
+            <h2 class="text-4xl font-extrabold mb-6 gradient-text">O SMS evoluiu. Conheça o futuro das conversas.</h2>
+            <p class="text-lg text-gray-600 mb-8">O RCS (Rich Communication Services) é a evolução nativa das mensagens no Android. Sem necessidade de instalar apps, entregando experiências ricas direto na caixa de entrada.</p>
+
+            <div class="space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-green-600 mb-2">RCS vs SMS</h3>
+                    <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                        <li><strong>Conteúdo Rico:</strong> Imagens, carrosséis e vídeos de alta qualidade.</li>
+                        <li><strong>Interação:</strong> Botões de resposta rápida e links diretos.</li>
+                        <li><strong>Métricas Reais:</strong> Saiba se o cliente recebeu e leu a mensagem.</li>
+                        <li><strong>Segurança:</strong> Remetente verificado com o logo da sua marca.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+                    <h3 class="text-xl font-bold text-purple-600 mb-2">RCS vs WhatsApp</h3>
+                    <ul class="list-disc pl-5 text-gray-600 space-y-1">
+                        <li><strong>Custo-Benefício:</strong> Excelente alternativa frente aos recentes aumentos de custo por mensagem do WhatsApp.</li>
+                        <li><strong>Caixa de Entrada Limpa:</strong> Menos competição com mensagens pessoais de familiares e amigos.</li>
+                        <li><strong>Nativo do Aparelho:</strong> O cliente não precisa ter o WhatsApp instalado (foco em usuários Android).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lado Direito: Formulário de Disparo -->
+        <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+            <h3 class="text-2xl font-bold mb-6">Fazer Disparo de Teste</h3>
+            
+            <form id="rcsForm" class="space-y-5">
+                
+                <!-- Tipo de Mensagem -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Tipo de Mensagem</label>
+                    <select id="msgType" class="w-full border-gray-300 rounded-lg shadow-sm p-3 bg-gray-50 border focus:ring-blue-500 focus:border-blue-500">
+                        <option value="text_image">Texto + Imagem (Recomendado)</option>
+                        <option value="text">Apenas Texto</option>
+                    </select>
+                </div>
+
+                <!-- Telefones -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Números de Destino (com DDD)</label>
+                    <div id="phoneContainer" class="space-y-2">
+                        <div class="flex items-center gap-2">
+                            <span class="bg-gray-100 p-3 rounded-lg border text-gray-500 font-medium">+55</span>
+                            <input type="text" class="phone-input flex-1 border-gray-300 rounded-lg shadow-sm p-3 border focus:ring-blue-500 focus:border-blue-500" placeholder="11999999999" required>
+                        </div>
+                    </div>
+                    <button type="button" id="addPhoneBtn" class="mt-2 text-sm text-blue-600 font-medium hover:underline">+ Adicionar outro número</button>
+                </div>
+
+                <!-- Mensagem -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Texto da Mensagem</label>
+                    <textarea id="msgText" rows="6" class="w-full border-gray-300 rounded-lg shadow-sm p-3 border focus:ring-blue-500 focus:border-blue-500" required>✨ O SMS evoluiu! Conheça o RCS.
+
+O RCS (Rich Communication Services) traz uma nova experiência de mensagens, com imagens, botões, vídeos e interações direto no celular do cliente.
+
+Mais conexão, mais engajamento e uma comunicação muito mais inteligente. 🚀
+
+Experimente o futuro das conversas com a Blip.</textarea>
+                </div>
+
+                <!-- Imagem -->
+                <div id="imageField">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">URL da Imagem</label>
+                    <input type="url" id="imgUrl" class="w-full border-gray-300 rounded-lg shadow-sm p-3 border focus:ring-blue-500 focus:border-blue-500" value="https://blipmediastore.blob.core.windows.net/public-medias/Media_894f6d5f-25a2-4d48-8531-af68d017b960">
+                </div>
+
+                <button type="submit" id="submitBtn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg transition duration-200">
+                    Disparar RCS Agora 🚀
+                </button>
+
+                <div id="statusMessage" class="hidden p-4 rounded-lg mt-4 text-center font-medium"></div>
+            </form>
+        </div>
+
+    </main>
+
+    <script>
+        // Lógica de exibir/ocultar imagem baseado no tipo
+        const msgType = document.getElementById('msgType');
+        const imageField = document.getElementById('imageField');
+        const imgUrl = document.getElementById('imgUrl');
+
+        msgType.addEventListener('change', (e) => {
+            if(e.target.value === 'text') {
+                imageField.classList.add('hidden');
+            } else {
+                imageField.classList.remove('hidden');
+            }
+        });
+
+        // Lógica para adicionar novos telefones
+        const addPhoneBtn = document.getElementById('addPhoneBtn');
+        const phoneContainer = document.getElementById('phoneContainer');
+
+        addPhoneBtn.addEventListener('click', () => {
+            const div = document.createElement('div');
+            div.className = 'flex items-center gap-2 mt-2';
+            div.innerHTML = `
+                <span class="bg-gray-100 p-3 rounded-lg border text-gray-500 font-medium">+55</span>
+                <input type="text" class="phone-input flex-1 border-gray-300 rounded-lg shadow-sm p-3 border focus:ring-blue-500 focus:border-blue-500" placeholder="11999999999" required>
+                <button type="button" class="remove-btn text-red-500 font-bold p-2 hover:bg-red-50 rounded-lg">X</button>
+            `;
+            phoneContainer.appendChild(div);
+
+            div.querySelector('.remove-btn').addEventListener('click', () => {
+                div.remove();
+            });
+        });
+
+        // Submissão do formulário
+        document.getElementById('rcsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const statusMessage = document.getElementById('statusMessage');
+            
+            // Coletar telefones
+            const phoneInputs = document.querySelectorAll('.phone-input');
+            const phones = Array.from(phoneInputs).map(input => "55" + input.value); // Junta o 55 com o número digitado
+
+            const payload = {
+                type: msgType.value,
+                text: document.getElementById('msgText').value,
+                imageUrl: imgUrl.value,
+                phones: phones
+            };
+
+            // UI Loading state
+            submitBtn.disabled = true;
+            submitBtn.innerText = "Enviando...";
+            statusMessage.classList.add('hidden');
+
+            try {
+                // SUBSTITUA PELA URL DO SEU AZURE FUNCTION
+                const azureFunctionUrl = '/api/disparoRcs';
+                
+                const response = await fetch(azureFunctionUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    statusMessage.innerText = "Campanha disparada com sucesso! Verifique os celulares.";
+                    statusMessage.className = "p-4 rounded-lg mt-4 text-center font-medium bg-green-100 text-green-800 block";
+                } else {
+                    throw new Error(data.error || "Erro no disparo");
+                }
+            } catch (error) {
+                statusMessage.innerText = "Erro ao enviar: " + error.message;
+                statusMessage.className = "p-4 rounded-lg mt-4 text-center font-medium bg-red-100 text-red-800 block";
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Disparar RCS Agora 🚀";
+            }
+        });
+    </script>
+</body>
+</html>

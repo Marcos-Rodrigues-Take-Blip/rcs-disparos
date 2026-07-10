@@ -1,0 +1,11 @@
+# Azure Functions Local Settings
+local.settings.json
+api/local.settings.json
+
+# Dependências do Node (Muito importante para o repositório não ficar pesado!)
+node_modules/
+api/node_modules/
+
+# Arquivos de log e sistema
+*.log
+.DS_Store
